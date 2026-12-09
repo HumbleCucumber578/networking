@@ -1,0 +1,35 @@
+%% VLAN Practice v0.1: topology
+%% Switch0 (Cisco 2960-24TT), 3 VLANs, 6 hosts, subnet 192.168.0.0/24
+graph TD
+    SW["Switch0<br/>Cisco 2960-24TT"]
+
+    subgraph VLAN2["VLAN 2: accounting"]
+        PC1["PC1<br/>192.168.0.2/24"]
+        PC0["PC0<br/>192.168.0.1/24"]
+    end
+
+    subgraph VLAN3["VLAN 3: ICT"]
+        L0["Laptop0<br/>192.168.0.3/24"]
+        L1["Laptop1<br/>192.168.0.4/24"]
+    end
+
+    subgraph VLAN4["VLAN 4: audit"]
+        L2["Laptop2<br/>192.168.0.5/24"]
+        L3["Laptop3<br/>192.168.0.6/24"]
+    end
+
+    SW ---|Fa0/1| PC1
+    SW ---|Fa0/2| PC0
+    SW ---|Fa0/3| L0
+    SW ---|Fa0/4| L1
+    SW ---|Fa0/5| L2
+    SW ---|Fa0/6| L3
+
+    classDef acc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ict fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef aud fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef sw fill:#e5e7eb,stroke:#374151,color:#111827
+    class PC0,PC1 acc
+    class L0,L1 ict
+    class L2,L3 aud
+    class SW sw
