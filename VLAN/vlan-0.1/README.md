@@ -142,13 +142,6 @@ To inspect the switch: open Switch0 → CLI → `enable` → password `111`.
 - That VLANs isolate broadcast domains, so hosts in different VLANs cannot reach each other even when they share an IP subnet
 - How to verify VLAN membership with `show vlan brief` and `show interfaces` commands
 
-## Next steps (v0.2 ideas)
-
-- Give each VLAN its own subnet (e.g. 192.168.2.0/24, 192.168.3.0/24, 192.168.4.0/24)
-- Add inter-VLAN routing (router-on-a-stick or a Layer 3 switch) with ACLs to control which departments may talk
-- Add a second switch connected by an 802.1Q trunk
-- Harden the switch: hostname, console/VTY passwords, SSH, `shutdown` on unused ports, move them to an unused VLAN
-
 ## Tools
 
 - Cisco Packet Tracer 9.0

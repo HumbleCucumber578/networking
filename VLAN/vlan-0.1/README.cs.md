@@ -142,13 +142,6 @@ Kontrola přepínače: otevřete Switch0 → CLI → `enable` → heslo `111`.
 - Že VLAN oddělují broadcastové domény, takže zařízení v různých VLAN spolu nekomunikují ani ve stejné IP podsíti
 - Ověřovat členství ve VLAN pomocí příkazů `show vlan brief` a `show interfaces`
 
-## Další kroky (nápady pro v0.2)
-
-- Každé VLAN přidělit vlastní podsíť (např. 192.168.2.0/24, 192.168.3.0/24, 192.168.4.0/24)
-- Přidat směrování mezi VLAN (router-on-a-stick nebo L3 přepínač) s ACL, které určí, která oddělení spolu smějí komunikovat
-- Přidat druhý přepínač propojený trunkem 802.1Q
-- Zabezpečit přepínač: hostname, hesla na console/VTY, SSH, `shutdown` na nepoužívaných portech a jejich přesun do nepoužívané VLAN
-
 ## Nástroje
 
 - Cisco Packet Tracer 9.0
