@@ -1,0 +1,42 @@
+%% Group port configuration: topology
+%% Switch0 (Cisco 2960-24TT), 2 VLANs, 12 hosts, subnet 192.168.0.0/24
+graph TD
+    SW["Switch0<br/>Cisco 2960-24TT"]
+
+    subgraph VLAN2["VLAN 2: accounting (Fa0/1–5)"]
+        PC0["PC0<br/>192.168.0.1"]
+        PC1["PC1<br/>192.168.0.2"]
+        PC2["PC2<br/>192.168.0.3"]
+        PC3["PC3<br/>192.168.0.4"]
+        PC4["PC4<br/>192.168.0.5"]
+    end
+
+    subgraph VLAN3["VLAN 3: ICT (Fa0/6–12)"]
+        L0["Laptop0<br/>192.168.0.6"]
+        L1["Laptop1<br/>192.168.0.7"]
+        L2["Laptop2<br/>192.168.0.8"]
+        L3["Laptop3<br/>192.168.0.9"]
+        L4["Laptop4<br/>192.168.0.10"]
+        L5["Laptop5<br/>192.168.0.11"]
+        L6["Laptop6<br/>192.168.0.12"]
+    end
+
+    SW ---|Fa0/1| PC0
+    SW ---|Fa0/2| PC1
+    SW ---|Fa0/3| PC2
+    SW ---|Fa0/4| PC3
+    SW ---|Fa0/5| PC4
+    SW ---|Fa0/6| L0
+    SW ---|Fa0/7| L1
+    SW ---|Fa0/8| L2
+    SW ---|Fa0/9| L3
+    SW ---|Fa0/10| L4
+    SW ---|Fa0/11| L5
+    SW ---|Fa0/12| L6
+
+    classDef acc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ict fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef sw fill:#e5e7eb,stroke:#374151,color:#111827
+    class PC0,PC1,PC2,PC3,PC4 acc
+    class L0,L1,L2,L3,L4,L5,L6 ict
+    class SW sw
