@@ -1,0 +1,42 @@
+%% Trunk port: topology
+%% Two Cisco 2960-24TT switches (e.g. two floors) joined by an 802.1Q trunk
+%% VLAN 2 accounting, VLAN 3 ICT, subnet 192.168.0.0/24
+graph TD
+    subgraph F1["Floor 1"]
+        SW0["Switch0<br/>Cisco 2960-24TT"]
+        PC0["PC0<br/>192.168.0.1<br/>VLAN 2"]
+        PC1["PC1<br/>192.168.0.2<br/>VLAN 2"]
+        PC2["PC2<br/>192.168.0.3<br/>VLAN 2"]
+        L0["Laptop0<br/>192.168.0.4<br/>VLAN 3"]
+        L1["Laptop1<br/>192.168.0.5<br/>VLAN 3"]
+        L2["Laptop2<br/>192.168.0.6<br/>VLAN 3"]
+    end
+
+    subgraph F2["Floor 2"]
+        SW1["Switch1<br/>Cisco 2960-24TT"]
+        PC3["PC3<br/>192.168.0.7<br/>VLAN 2"]
+        PC4["PC4<br/>192.168.0.8<br/>VLAN 2"]
+        L3["Laptop3<br/>192.168.0.9<br/>VLAN 3"]
+        L4["Laptop4<br/>192.168.0.10<br/>VLAN 3"]
+    end
+
+    SW0 ===|"Gi0/1 ⇄ Gi0/1<br/>802.1Q trunk<br/>allowed VLAN 2-3"| SW1
+
+    SW0 ---|Fa0/1| PC0
+    SW0 ---|Fa0/2| PC1
+    SW0 ---|Fa0/3| PC2
+    SW0 ---|Fa0/4| L0
+    SW0 ---|Fa0/5| L1
+    SW0 ---|Fa0/6| L2
+
+    SW1 ---|Fa0/1| PC3
+    SW1 ---|Fa0/2| PC4
+    SW1 ---|Fa0/3| L3
+    SW1 ---|Fa0/4| L4
+
+    classDef acc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ict fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef sw fill:#e5e7eb,stroke:#374151,color:#111827
+    class PC0,PC1,PC2,PC3,PC4 acc
+    class L0,L1,L2,L3,L4 ict
+    class SW0,SW1 sw
